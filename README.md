@@ -80,3 +80,9 @@ Streamlit app link
 - `load_data.py`: builds the DuckDB database from the raw CSVs
 - `outputs/`: charts and small summary tables
 - Raw data is not included (Instacart terms).
+- **Validated on unseen orders.** Cut rankings were built from past orders only,
+  then tested on 131K customers' last orders (`order_products__train`). A 30% cut
+  by fewest orders left 6.2% of those baskets incomplete, vs 4.3% for the same
+  customers' past orders, so in-sample estimates understate real damage by about
+  1.5x. The strategy trade-off held: cutting by regular buyers hurt fewer regular
+  purchases (0.36% vs 0.62%) but broke more baskets (7.4% vs 6.2%).
