@@ -55,3 +55,6 @@ orders, 32M order lines, ~49.7K products). SQL (DuckDB) + Python.
 
 ## Data source
 Instacart Online Grocery Shopping Dataset 2017. Not for commercial use.
+
+Streamlit app link
+**Live app:** https://instacart-shelf-space-optimizer-87wuahv32mjnbxzuwlk2tc.streamlit.app/
