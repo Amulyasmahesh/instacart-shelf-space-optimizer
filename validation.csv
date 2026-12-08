@@ -1,0 +1,7 @@
+strategy,cut_pct,last_items_lost,last_baskets_incomplete,past_baskets_incomplete_same_users,last_customers_hit_regular_item
+A: fewest orders,20,0.36,3.43,2.07,0.22
+A: fewest orders,30,0.7,6.23,4.25,0.62
+A: fewest orders,40,1.24,10.28,7.55,1.31
+B: fewest regular buyers,20,0.55,5.12,3.33,0.0
+B: fewest regular buyers,30,0.84,7.43,5.1,0.36
+B: fewest regular buyers,40,1.45,11.92,8.79,0.95
