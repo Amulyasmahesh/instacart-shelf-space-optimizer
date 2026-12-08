@@ -35,6 +35,7 @@ orders, 32M order lines, ~49.7K products). SQL (DuckDB) + Python.
 5. Compared two cut strategies under all three definitions.
 6. Market basket analysis (support, confidence, lift) on the top 1,000 products.
 7. Reorder-rate statistics by day and hour, with confidence intervals and effect sizes.
+8. "At a 30% cut, cutting by fewest regular buyers hurt 1.25 points fewer customers than cutting by fewest orders (95% bootstrap CI -1.31 to -1.20, 500 resamples). The advantage holds only when 'regular' means 3+ purchases, and it comes at the cost of more incomplete baskets (5.1% vs 4.3%)."
 
 ## Limitations
 - No price or revenue data, so "importance" is based on orders and repeat buying,
