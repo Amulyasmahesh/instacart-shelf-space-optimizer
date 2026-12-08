@@ -1,0 +1,57 @@
+# Shelf-Space Optimizer: Assortment Cut Analysis
+
+**Question:** If a grocery store must cut part of its product range, which products
+should go, and who is affected?
+
+Built on the Instacart Online Grocery Shopping Dataset (2017, US, ~3.2M prior
+orders, 32M order lines, ~49.7K products). SQL (DuckDB) + Python.
+
+## Key findings
+- **Orders are highly concentrated.** 787 products (1.6% of the range) make up
+  50% of all items ordered, and 4,538 (9.1%) make up 80%.
+- **Cutting the long tail looks almost free on items, but not on customers.**
+  Cutting the least-ordered 30% of products removes 0.5% of items, but leaves
+  4.3% of baskets incomplete and affects the regular purchases of 3.4% of customers.
+- **The result depends on how "regular customer" is defined.** At a 30% cut,
+  customers losing a regular item range from 1.0% (5+ purchases) to 7.8%
+  (2+ purchases); 3.4% at 3+ purchases (95% CI 3.3-3.5%).
+- **Two cut strategies trade off.** Cutting by fewest regular buyers (instead of
+  fewest orders) lowers customer impact (2.2% vs 3.4%) but leaves more baskets
+  incomplete (5.1% vs 4.3%). It does not beat the order-based cut when "regular"
+  means 2+ purchases.
+- **Basket links:** among the top 1,000 products, same-aisle pairs (flavour
+  variants) are most strongly linked (median lift 2.9), but ~30K cross-aisle
+  pairs also have lift above 2 (e.g. hot dog buns with beef franks).
+- **Timing:** reorder rate varies by 2.9 points across days and 9.0 points across
+  hours (55.5% at 2 AM to 64.5% at 7 AM). Differences are associated with timing,
+  not caused by it.
+
+## Method
+1. Loaded 5 CSVs into DuckDB; built a product summary (orders, reorder rate, users).
+2. Concentration analysis with CTEs and window functions (running share of orders).
+3. Cut simulator measuring three costs: items lost, baskets incomplete,
+   customers losing a regular item (bought 3+ times).
+4. Sensitivity test on the "regular" definition (2+, 3+, 5+) with Wilson 95% CIs.
+5. Compared two cut strategies under all three definitions.
+6. Market basket analysis (support, confidence, lift) on the top 1,000 products.
+7. Reorder-rate statistics by day and hour, with confidence intervals and effect sizes.
+
+## Limitations
+- No price or revenue data, so "importance" is based on orders and repeat buying,
+  not profit.
+- 2017 US data from a single retailer platform.
+- "Regular customer" (3+ purchases) is my definition; results change with it.
+- Basket analysis covers only the top 1,000 products, which cannot identify
+  anchors among cut candidates.
+- Day-of-week codes (0-6) are unlabeled in the source data.
+- Statistical significance is near-automatic at this sample size, so effect sizes
+  are reported alongside confidence intervals.
+
+## Files
+- `analysis.ipynb`: full analysis
+- `outputs/`: charts and small summary CSVs
+- Raw data is not included. Download it from Kaggle (Instacart Online Grocery
+  Shopping Dataset) and place it in `data/raw/`.
+
+## Data source
+Instacart Online Grocery Shopping Dataset 2017. Not for commercial use.
