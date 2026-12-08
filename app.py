@@ -3,7 +3,13 @@ import pandas as pd
 
 st.set_page_config(page_title="Shelf-Space Optimizer", layout="wide")
 
-df = pd.read_csv("outputs/scenarios.csv")
+from pathlib import Path
+
+path = next((p for p in ["outputs/scenarios.csv", "scenarios.csv"] if Path(p).exists()), None)
+if path is None:
+    st.error("scenarios.csv not found in the repo")
+    st.stop()
+df = pd.read_csv(path)
 
 st.title("Shelf-Space Optimizer")
 st.caption(
