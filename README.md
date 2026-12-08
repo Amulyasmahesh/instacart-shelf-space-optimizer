@@ -59,3 +59,24 @@ Instacart Online Grocery Shopping Dataset 2017. Not for commercial use.
 
 Streamlit app link
 **Live app:** https://instacart-shelf-space-optimizer-87wuahv32mjnbxzuwlk2tc.streamlit.app/
+**Cut strategies compared with bootstrap CIs.** At a 30% cut, cutting by fewest
+  regular buyers hurts 1.25 points fewer customers than cutting by fewest orders
+  (95% CI -1.31 to -1.20, 500 resamples), but leaves more baskets incomplete
+  (5.1% vs 4.3%). The advantage holds only when "regular" means 3+ purchases.
+- **Heavy shoppers are hit hardest.** At a 30% cut by fewest orders, 8.4% of heavy
+  shoppers (26+ orders) lose a regular item vs 1.3% of light shoppers (10 or fewer).
+  Heavy shoppers are 17% of customers but about 43% of those affected.
+
+## How to run
+1. Download the Instacart dataset from Kaggle and put the CSVs in `data/raw/`
+2. `pip install -r requirements.txt`
+3. `python3 load_data.py` (builds the database)
+4. Open `analysis.ipynb` and run all cells
+5. `streamlit run app.py` for the simulator
+
+## Files
+- `analysis.ipynb`: full analysis
+- `app.py`: Streamlit cut simulator
+- `load_data.py`: builds the DuckDB database from the raw CSVs
+- `outputs/`: charts and small summary tables
+- Raw data is not included (Instacart terms).
